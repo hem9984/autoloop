@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import Link from 'next/link';
 
 type StarBorderProps<T extends React.ElementType> = React.ComponentPropsWithoutRef<T> & {
   as?: T;
@@ -27,7 +28,7 @@ const StarBorder = <T extends React.ElementType = 'button'>({
   style,
   ...rest
 }: StarBorderProps<T>) => {
-  const Component = as || 'button';
+  const Component = (as === 'a' ? Link : as) || 'button';
 
   return (
     <Component

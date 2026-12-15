@@ -1,3 +1,4 @@
+import Link from "next/link";
 type CtaProps = {
   href: string;
   children: React.ReactNode;
@@ -26,12 +27,12 @@ export function Cta({
   const display = hideBelowMd ? "hidden md:inline-flex" : "inline-flex";
 
   return (
-    <a
+    <Link
       href={href}
       onClick={onClick}
       className={`${display} ${base} ${styles} ${className}`}
     >
       {children}
-    </a>
+    </Link>
   );
 }

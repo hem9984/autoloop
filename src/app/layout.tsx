@@ -41,8 +41,8 @@ export const metadata: Metadata = {
     description: site.description,
   },
   icons: {
-    icon: "/icon.svg",
-    apple: "/icon.svg",
+    icon: `${process.env.BASE_PATH ?? ""}/icon.svg`,
+    apple: `${process.env.BASE_PATH ?? ""}/icon.svg`,
   },
 };
 
