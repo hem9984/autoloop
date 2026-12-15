@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Cta } from "@/components/Cta";
 import { Logo } from "@/components/Logo";
 import { site } from "@/lib/site";
@@ -13,9 +14,9 @@ export function Footer() {
         <div className="flex flex-col items-start gap-4">
           <nav className="flex flex-wrap gap-x-5 gap-y-2" aria-label="Footer">
             {site.nav.map((item) => (
-              <a key={item.href} href={item.href} className="text-sm text-mist hover:text-paper">
+              <Link key={item.href} href={item.href} className="text-sm text-mist hover:text-paper">
                 {item.label}
-              </a>
+              </Link>
             ))}
           </nav>
           <Cta href={site.cta.href}>{site.cta.label}</Cta>

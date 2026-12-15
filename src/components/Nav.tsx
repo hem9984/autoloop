@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useId, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { Cta } from "@/components/Cta";
@@ -38,18 +39,18 @@ export function Nav() {
     <>
     <header className="sticky top-0 z-40 border-b border-line/80 bg-ink/80 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-[90rem] items-center justify-between gap-4 px-5 sm:px-8">
-        <a href="/" className="rounded-full" aria-label={`${site.name} home`} onClick={close}>
+        <Link href="/" className="rounded-full" aria-label={`${site.name} home`} onClick={close}>
           <Logo />
-        </a>
+        </Link>
         <nav className="hidden items-center gap-6 lg:flex" aria-label="Primary">
           {site.nav.map((item) => (
-            <a
+            <Link
               key={item.href}
               href={item.href}
               className="text-sm text-mist transition-colors hover:text-paper"
             >
               {item.label}
-            </a>
+            </Link>
           ))}
         </nav>
         <div className="flex items-center gap-2">
@@ -76,14 +77,14 @@ export function Nav() {
         >
           <nav className="mx-auto flex max-w-lg flex-col" aria-label="Mobile">
             {site.nav.map((item) => (
-              <a
+              <Link
                 key={item.href}
                 href={item.href}
                 onClick={close}
                 className="flex min-h-12 items-center border-b border-line/80 text-lg text-paper"
               >
                 {item.label}
-              </a>
+              </Link>
             ))}
             <Cta href={site.cta.href} className="mt-6 w-full" onClick={close}>
               {site.cta.label}
